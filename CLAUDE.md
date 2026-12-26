@@ -42,12 +42,30 @@ the app (Jui's job), a README, automated tests, and the
 stretch goals (TypeScript, Socket.io). React Query was added 2026-10-08
 (see Client architecture notes).
 
-**Deployed 2026-10-14** (`todo.TODO` 10-13-26, PR #15) — see "Production" below.
+**Deployed 2026-10-14, taken offline 2026-12-26** — there is no working production right
+now; see "Production" below.
 
 **New work since 2026-11-08: the customer storefront.** See "Storefront" near the end of
 this file and read `docs/storefront-design/` before working on it.
 
 ## Production
+
+**Offline since 2026-12-26 (Jui's decision).** The app only runs locally, against the dev
+database. State when checked that day:
+
+- **Railway**: the backend deployment is removed (GitHub shows it as inactive).
+- **Vercel**: `churo-ops.vercel.app` still serves the static frontend, but nothing that
+  needs the backend works, login included.
+- **Atlas**: `churo-ops-prod` was not deleted, but it refuses connections since
+  `0.0.0.0/0` was removed from Network Access. Scripts using `ENV_FILE=config.prod.env`
+  fail until the current IP is added (a temporary entry is enough).
+- **Last backup**: `D:\Backups\churo-ops\2026-12-26-0926-churo-ops-prod\`, taken after the
+  backend went down: 3 rounds, 6 orders, 6 restocks, 21 expenses, 5 stock items, 2 accounts;
+  the storefront collections were empty. The weekly backup is paused while offline.
+
+**To bring it back**: add `0.0.0.0/0` to Atlas Network Access again, then follow "Deploy
+order" below, and update this section. The rest of the section describes the setup as it
+was while live, kept for that redeploy.
 
 - **Frontend: Vercel**, project root `client/`, `VITE_API_URL` = the Railway address
   (baked in at build time — changing it needs a Vercel redeploy). `client/vercel.json` sends
@@ -76,6 +94,10 @@ this file and read `docs/storefront-design/` before working on it.
   exactly what was approved (as with the 2026-10-14 test data).
 
 ### Merging to `main` is deploying
+
+**While offline** there are no live phones to break, but check in both dashboards that the
+Git connection is off before relying on that: a host that is still connected deploys `main`
+on the next merge. The rules below apply in full again once production is back.
 
 Vercel and Railway both deploy `main` automatically within minutes of a merge. Local work,
 branches and PRs never touch production (Vercel's PR previews can't log in — their address
